@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mansap - Найди работу мечты</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>Mansap</h2>
+            </div>
+            <div class="nav-menu">
+                <div class="lang-switcher">
+                    <a href="#" onclick="changeLanguage('kk')" id="lang-kk" class="lang-link">KZ</a>
+                    <a href="#" onclick="changeLanguage('en')" id="lang-en" class="lang-link">EN</a>
+                    <a href="#" onclick="changeLanguage('ru')" id="lang-ru" class="lang-link">RU</a>
+                </div>
+                <a href="/index.html" data-i18n="nav.home">Главная</a>
+                <a href="/vacancies.html" data-i18n="nav.vacancies">Вакансии</a>
+                <a href="/my-applications.html" id="myApplicationsLink" style="display: none;"
+                    data-i18n="nav.my_applications">Мои заявки</a>
+                <a href="/my-vacancies.html" id="myVacanciesLink" style="display: none;"
+                    data-i18n="nav.my_vacancies">Мои вакансии</a>
+                <a href="/profile.html" id="profileLink" style="display: none;" data-i18n="nav.profile">Профиль</a>
+                <a href="/login.html" id="loginLink" class="btn-outline" data-i18n="nav.login">Вход</a>
+                <a href="/register.html" id="registerLink" class="btn-primary" data-i18n="nav.register">Регистрация</a>
+                <a href="#" id="logoutLink" onclick="logout()" class="btn-outline" style="display: none;"
+                    data-i18n="nav.logout">Выход</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" data-i18n="hero.title">Найди работу своей мечты</h1>
+                <p class="hero-subtitle" data-i18n="hero.subtitle">Лучшая платформа для студентов и выпускников. Тысячи
+                    вакансий от ведущих
+                    компаний Казахстана.</p>
+
+                <div class="hero-search">
+                    <input type="text" id="heroSearchInput" data-i18n="search.placeholder"
+                        placeholder="Поиск вакансий (Java, Дизайнер...)">
+                    <button class="btn-primary" onclick="redirectToVacancies()">
+                        <span data-i18n="hero.search_btn">Найти</span>
+                    </button>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="/register.html" id="heroStartButton" class="btn-large btn-primary"
+                        data-i18n="hero.start_btn">🚀 Начать путь</a>
+                    <a href="/vacancies.html" id="heroSecondButton" class="btn-large btn-outline"
+                        style="color: white; border-color: white;" data-i18n="hero.view_vacancies_btn">🔍 Вакансии</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" data-i18n="features.title">Преимущества Mansap</h2>
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrapper">🚀</div>
+                    <h3 data-i18n="features.vacancies_title">Множество вакансий</h3>
+                    <p data-i18n="features.vacancies_desc">Стажировки и вакансии от ведущих IT-гигантов и стартапов
+                        Казахстана.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrapper">⚡</div>
+                    <h3 data-i18n="features.responses_title">Мгновенный отклик</h3>
+                    <p data-i18n="features.responses_desc">Подавайте заявку в один клик и отслеживайте статус в реальном
+                        времени.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrapper">🌐</div>
+                    <h3 data-i18n="features.multilingual_title">Интернациональность</h3>
+                    <p data-i18n="features.multilingual_desc">Платформа поддерживает три языка для вашего удобства.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrapper">👨‍🎓</div>
+                    <h3 data-i18n="features.students_title">Старт карьеры</h3>
+                    <p data-i18n="features.students_desc">Идеальное место для студентов, чтобы найти свою первую работу.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="vacanciesCount">0</div>
+                    <div class="stat-label" data-i18n="stats.vacancies">Активных вакансий</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="companiesCount">0+</div>
+                    <div class="stat-label" data-i18n="stats.companies">Компаний-партнеров</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label" data-i18n="stats.success">Успешных трудоустройств</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ctaSection" class="cta">
+        <div class="container">
+            <h2 data-i18n="cta.title">Готовы начать карьеру?</h2>
+            <p data-i18n="cta.subtitle">Присоединяйтесь к тысячам студентов, которые уже нашли работу через наш портал
+            </p>
+            <a href="/register.html" class="btn-large btn-primary" data-i18n="cta.register">Зарегистрироваться
+                бесплатно</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="footer.rights">&copy; 2025 Mansap. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/js/translations.js"></script>
+    <script src="/js/app.js"></script>
+    <script>
+        // Проверяем авторизацию при загрузке страницы
+        checkAuth();
+
+        // Загружаем количество активных вакансий
+        fetchVacanciesCount();
+
+        // Изменяем кнопки в зависимости от авторизации
+        const heroButton = document.getElementById('heroStartButton');
+        const heroSecondButton = document.getElementById('heroSecondButton');
+
+        if (isAuthenticated()) {
+            const user = getUser();
+            if (user && user.role === 'EMPLOYER') {
+                // Для работодателя
+                heroButton.href = '/create-vacancy.html';
+                heroButton.setAttribute('data-i18n', 'hero.create_vacancy');
+                heroButton.innerHTML = t('hero.create_vacancy');
+                heroSecondButton.href = '/profile.html';
+                heroSecondButton.setAttribute('data-i18n', 'hero.my_vacancies');
+                heroSecondButton.innerHTML = t('hero.my_vacancies');
+            } else {
+                // Для студента/выпускника
+                heroButton.href = '/vacancies.html';
+                heroButton.setAttribute('data-i18n', 'hero.search_vacancies');
+                heroButton.innerHTML = t('hero.search_vacancies');
+                heroSecondButton.href = '/profile.html';
+                heroSecondButton.setAttribute('data-i18n', 'hero.my_profile');
+                heroSecondButton.innerHTML = t('hero.my_profile');
+            }
+        }
+
+        function redirectToVacancies() {
+            const keyword = document.getElementById('heroSearchInput').value;
+            if (keyword) {
+                window.location.href = `/vacancies.html?keyword=${encodeURIComponent(keyword)}`;
+            } else {
+                window.location.href = '/vacancies.html';
+            }
+        }
+    </script>
+</body>
+
+</html>

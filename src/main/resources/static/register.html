@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - Mansap</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/index.html" style="text-decoration: none; color: inherit;">
+                    <h2>Mansap</h2>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <div class="lang-switcher">
+                    <a href="#" onclick="changeLanguage('kk')" id="lang-kk" class="lang-link">KZ</a>
+                    <a href="#" onclick="changeLanguage('en')" id="lang-en" class="lang-link">EN</a>
+                    <a href="#" onclick="changeLanguage('ru')" id="lang-ru" class="lang-link">RU</a>
+                </div>
+                <a href="/index.html" data-i18n="nav.home">Главная</a>
+                <a href="/vacancies.html" data-i18n="nav.vacancies">Вакансии</a>
+                <a href="/login.html" class="btn-outline" data-i18n="nav.login">Вход</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-page-wrapper">
+        <div class="auth-card">
+            <h2 data-i18n="auth.register_title">Создать аккаунт</h2>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="role" data-i18n="auth.role">Я ищу:</label>
+                    <select id="role" name="role" required>
+                        <option value="STUDENT" data-i18n="auth.role_student">Стажировку (Студент)</option>
+                        <option value="GRADUATE" data-i18n="auth.role_graduate">Работу (Выпускник)</option>
+                        <option value="EMPLOYER" data-i18n="auth.role_employer">Сотрудников (Работодатель)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="firstName" data-i18n="auth.first_name">Имя</label>
+                    <input type="text" id="firstName" name="firstName" required data-i18n="auth.first_name_placeholder"
+                        placeholder="Введите ваше имя">
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName" data-i18n="auth.last_name">Фамилия</label>
+                    <input type="text" id="lastName" name="lastName" required data-i18n="auth.last_name_placeholder"
+                        placeholder="Введите вашу фамилию">
+                </div>
+
+                <div class="form-group">
+                    <label for="email" data-i18n="auth.email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="example@mail.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" data-i18n="auth.phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone" required data-i18n="auth.phone_placeholder"
+                        placeholder="+77001234567">
+                </div>
+
+                <div class="form-group">
+                    <label for="password" data-i18n="auth.password">Пароль</label>
+                    <input type="password" id="password" name="password" required data-i18n="auth.password_placeholder"
+                        placeholder="Минимум 6 символов">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword" data-i18n="auth.confirm_password">Подтвердите пароль</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required
+                        data-i18n="auth.confirm_password_placeholder" placeholder="Повторите пароль">
+                </div>
+
+                <button type="submit" class="auth-submit-btn">
+                    <span data-i18n="auth.submit_register">Зарегистрироваться</span>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <span data-i18n="auth.has_account">Уже есть аккаунт?</span>
+                <a href="/login.html" data-i18n="nav.login">Войти</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/translations.js"></script>
+    <script src="/js/app.js"></script>
+    <script>
+        checkAuth();
+        document.getElementById('registerForm').addEventListener('submit', handleRegister);
+    </script>
+</body>
+
+</html>

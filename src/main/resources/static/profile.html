@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - Mansap</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/index.html" style="text-decoration: none; color: inherit;">
+                    <h2>Mansap</h2>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <div class="lang-switcher">
+                    <a href="#" onclick="changeLanguage('kk')" id="lang-kk" class="lang-link">KZ</a>
+                    <a href="#" onclick="changeLanguage('en')" id="lang-en" class="lang-link">EN</a>
+                    <a href="#" onclick="changeLanguage('ru')" id="lang-ru" class="lang-link">RU</a>
+                </div>
+                <a href="/index.html" data-i18n="nav.home">Главная</a>
+                <a href="/vacancies.html" data-i18n="nav.vacancies">Вакансии</a>
+                <a id="myVacanciesLink" href="/my-vacancies.html" style="display: none;"
+                    data-i18n="nav.my_vacancies">Мои вакансии</a>
+                <a id="myApplicationsLink" href="/my-applications.html" style="display: none;"
+                    data-i18n="nav.my_applications">Мои заявки</a>
+                <a href="/profile.html" data-i18n="nav.profile">Профиль</a>
+                <a href="#" class="btn-outline" onclick="logout()" data-i18n="nav.logout">Выход</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="container">
+            <div id="loadingProfile" class="loading">
+                <div class="spinner"></div>
+                <p data-i18n="common.loading">Загрузка профиля...</p>
+            </div>
+
+            <div id="profileContent" style="display: none;">
+                <div class="profile-grid">
+                    <div class="profile-sidebar">
+                        <div class="profile-avatar" id="userAvatar"></div>
+                        <h2 class="profile-name" id="userName">-</h2>
+                        <p class="profile-role" id="userRole">-</p>
+                        <div style="margin-top: 1rem;">
+                            <p style="color: var(--text-light); font-size: 0.9rem;"><span id="userEmail">-</span></p>
+                            <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.5rem;"><span
+                                    id="userPhone">-</span></p>
+                        </div>
+                        <button class="btn-primary" style="width: 100%; margin-top: 1.5rem;"
+                            onclick="openEditProfileModal()" data-i18n="profile.edit">
+                            Редактировать профиль
+                        </button>
+                        <button class="btn-outline" style="width: 100%; margin-top: 0.75rem;"
+                            onclick="openPasswordModal()" data-i18n="profile.change_password">
+                            Изменить пароль
+                        </button>
+                        <!-- Circular Progress Bar will be added here by JavaScript -->
+                    </div>
+
+                    <div class="profile-main">
+                        <!-- Профиль студента -->
+                        <div id="studentProfile" style="display: none;">
+                            <div class="profile-section">
+                                <h3 data-i18n="profile.education_title">Информация об образовании</h3>
+                                <form id="studentProfileForm">
+                                    <div class="form-group">
+                                        <label data-i18n="profile.university">Университет</label>
+                                        <input type="text" id="university" data-i18n="profile.university_placeholder"
+                                            placeholder="Назарбаев Университет">
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.faculty">Факультет</label>
+                                        <input type="text" id="faculty" data-i18n="profile.faculty_placeholder"
+                                            placeholder="Инженерия">
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.specialization">Специализация</label>
+                                        <input type="text" id="specialization"
+                                            data-i18n="profile.specialization_placeholder"
+                                            placeholder="Computer Science">
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.course">Курс</label>
+                                        <input type="number" id="course" min="1" max="6"
+                                            data-i18n="profile.course_placeholder" placeholder="3">
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.graduation_year">Год выпуска</label>
+                                        <input type="number" id="graduationYear" min="2024" max="2030"
+                                            data-i18n="profile.graduation_year_placeholder" placeholder="2026">
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.gpa">GPA</label>
+                                        <input type="number" id="gpa" step="0.01" min="0" max="4"
+                                            data-i18n="profile.gpa_placeholder" placeholder="3.75">
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.skills">Навыки</label>
+                                        <input type="text" id="skills" data-i18n="profile.skills_placeholder"
+                                            placeholder="Java, Python, React">
+                                        <small
+                                            style="color: var(--text-tertiary); font-size: 0.85rem; margin-top: 0.5rem; display: block;"
+                                            data-i18n="profile.skills_hint">
+                                            Нажмите Enter после ввода каждого навыка
+                                        </small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.bio">О себе</label>
+                                        <textarea id="bio" data-i18n="profile.bio_placeholder"
+                                            placeholder="Расскажите о себе..."></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.linkedin">LinkedIn URL</label>
+                                        <input type="url" id="linkedinUrl" data-i18n="profile.linkedin_placeholder"
+                                            placeholder="https://linkedin.com/in/username">
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.github">GitHub URL</label>
+                                        <input type="url" id="githubUrl" data-i18n="profile.github_placeholder"
+                                            placeholder="https://github.com/username">
+                                    </div>
+                                    <button type="submit" class="btn-primary" data-i18n="profile.save">
+                                        Сохранить</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Профиль работодателя -->
+                        <div id="employerProfile" style="display: none;">
+                            <div class="profile-section">
+                                <h3 data-i18n="profile.company_info_title">Информация о компании</h3>
+                                <form id="employerProfileForm">
+                                    <div class="form-group">
+                                        <label data-i18n="profile.company_name">Название компании</label>
+                                        <input type="text" id="companyName" data-i18n="profile.company_name_placeholder"
+                                            placeholder="Tech Solutions KZ">
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.company_desc">Описание компании</label>
+                                        <textarea id="companyDescription" data-i18n="profile.company_desc_placeholder"
+                                            placeholder="Расскажите о вашей компании..."></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.industry">Индустрия</label>
+                                        <input type="text" id="industry" data-i18n="profile.industry_placeholder"
+                                            placeholder="IT, Финансы, и т.д.">
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.company_size">Размер компании</label>
+                                        <select id="companySize">
+                                            <option value="" data-i18n="profile.company_size_select">Выберите размер
+                                            </option>
+                                            <option value="1-10" data-i18n="profile.company_size_1_10">1-10 сотрудников
+                                            </option>
+                                            <option value="11-50" data-i18n="profile.company_size_11_50">11-50
+                                                сотрудников</option>
+                                            <option value="51-200" data-i18n="profile.company_size_51_200">51-200
+                                                сотрудников</option>
+                                            <option value="201-500" data-i18n="profile.company_size_201_500">201-500
+                                                сотрудников</option>
+                                            <option value="500+" data-i18n="profile.company_size_500_plus">500+
+                                                сотрудников</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.website">Веб-сайт</label>
+                                        <input type="url" id="website" data-i18n="profile.website_placeholder"
+                                            placeholder="https://company.kz">
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.address">Адрес</label>
+                                        <input type="text" id="address" data-i18n="profile.address_placeholder"
+                                            placeholder="г. Алматы, ул. Абая 150">
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="profile.company_phone">Телефон компании</label>
+                                        <input type="tel" id="companyPhone"
+                                            data-i18n="profile.company_phone_placeholder"
+                                            placeholder="+7 (777) 123-45-67">
+                                    </div>
+                                    <button type="submit" class="btn-primary" data-i18n="profile.save">
+                                        Сохранить</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для просмотра заявок -->
+    <div id="vacancyModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeVacancyModal()">&times;</span>
+            <div id="modalVacancyDetails"></div>
+            <div id="applicationForm" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для принятия заявки -->
+    <div id="acceptModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="modal-close" onclick="closeAcceptModal()">&times;</span>
+            <h2 data-i18n="profile.modal_accept_title">Принять кандидата</h2>
+            <form id="acceptForm" onsubmit="submitAcceptApplication(event)">
+                <div class="form-group">
+                    <label data-i18n="profile.accept_message_label">Сообщение кандидату *</label>
+                    <textarea id="acceptMessage" rows="4" required data-i18n="profile.accept_message_placeholder"
+                        placeholder="Поздравляем! Мы рады сообщить, что ваша заявка одобрена..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="profile.interview_time">Дата и время собеседования *</label>
+                    <input type="datetime-local" id="interviewTime" required>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;"
+                        data-i18n="profile.send">Отправить</button>
+                    <button type="button" class="btn-outline" style="flex: 1;" onclick="closeAcceptModal()"
+                        data-i18n="profile.cancel">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для отклонения заявки -->
+    <div id="rejectModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="modal-close" onclick="closeRejectModal()">&times;</span>
+            <h2 data-i18n="profile.modal_reject_title">Отклонить заявку</h2>
+            <form id="rejectForm" onsubmit="submitRejectApplication(event)">
+                <div class="form-group">
+                    <label data-i18n="profile.reject_msg">Сообщение кандидату (необязательно)</label>
+                    <textarea id="rejectMessage" rows="4" data-i18n="profile.reject_message_placeholder"
+                        placeholder="Спасибо за вашу заявку. К сожалению, в данный момент..."></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1; background: #F44336;"
+                        data-i18n="my_vacancies.reject_btn">Отклонить</button>
+                    <button type="button" class="btn-outline" style="flex: 1;" onclick="closeRejectModal()"
+                        data-i18n="profile.cancel">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для профиля студента -->
+    <div id="studentProfileModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeStudentProfileModal()">&times;</span>
+            <div id="studentProfileContent"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для редактирования профиля -->
+    <div id="editProfileModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="modal-close" onclick="closeEditProfileModal()">&times;</span>
+            <h2 style="margin-bottom: 1.5rem;" data-i18n="profile.edit_title">Редактировать профиль</h2>
+            <form id="editProfileForm" onsubmit="handleEditProfileSubmit(event)">
+                <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem;">
+                    <div id="editAvatarPreview"
+                        style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; margin-bottom: 1rem; overflow: hidden;">
+                    </div>
+                    <div class="form-group" style="width: 100%;">
+                        <div style="display: flex; gap: 1rem; align-items: center; justify-content: center;">
+                            <label for="editAvatarFile" class="file-upload-btn" data-i18n="profile.avatar_btn"
+                                style="margin: 0;">
+                                Выберите фото
+                            </label>
+                            <button type="button" class="btn-outline" id="removeAvatarBtn" onclick="removeAvatar()"
+                                style="padding: 0.75rem 1rem; border-color: var(--error-color); color: var(--error-color); display: none;">
+                                <span data-i18n="profile.avatar_remove">Удалить фото</span>
+                            </button>
+                        </div>
+                        <span id="fileNameDisplay"
+                            style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.9rem; text-align: center; display: block;"
+                            data-i18n="profile.avatar_no_file">
+                            Файл не выбран
+                        </span>
+                        <input type="file" id="editAvatarFile" accept="image/jpeg,image/png,image/gif"
+                            style="display: none;" onchange="updateFileName(this)">
+                        <input type="hidden" id="removeAvatarFlag" value="false">
+                        <small
+                            style="color: var(--text-tertiary); font-size: 0.85rem; margin-top: 0.5rem; display: block; text-align: center;"
+                            data-i18n="profile.avatar_hint">
+                            Максимум 5MB. Форматы: JPG, PNG, GIF
+                        </small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="auth.first_name">Имя *</label>
+                    <input type="text" id="editFirstName" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="auth.last_name">Фамилия *</label>
+                    <input type="text" id="editLastName" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="auth.email">Email *</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="auth.phone">Телефон</label>
+                    <input type="tel" id="editPhone" data-i18n="auth.phone_placeholder"
+                        placeholder="+7 (777) 123-45-67">
+                </div>
+
+
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;" data-i18n="profile.save">
+                        Сохранить</button>
+                    <button type="button" class="btn-outline" style="flex: 1;" onclick="closeEditProfileModal()"
+                        data-i18n="profile.cancel">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для изменения пароля -->
+    <div id="passwordModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="modal-close" onclick="closePasswordModal()">&times;</span>
+            <h2 style="margin-bottom: 1.5rem;" data-i18n="profile.change_password">Изменить пароль</h2>
+            <form id="passwordForm" onsubmit="handlePasswordChangeSubmit(event)">
+                <div class="form-group">
+                    <label data-i18n="profile.current_password">Текущий пароль *</label>
+                    <input type="password" id="oldPassword" required data-i18n="auth.password_placeholder"
+                        placeholder="Введите ваш текущий пароль">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="profile.new_password">Новый пароль *</label>
+                    <input type="password" id="newPassword" required data-i18n="auth.password_placeholder"
+                        placeholder="Минимум 6 символов">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="profile.confirm_new_password">Подтвердите новый пароль *</label>
+                    <input type="password" id="confirmNewPassword" required
+                        data-i18n="auth.confirm_password_placeholder" placeholder="Повторите новый пароль">
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;"
+                        data-i18n="profile.update_password_btn">Обновить пароль</button>
+                    <button type="button" class="btn-outline" style="flex: 1;" onclick="closePasswordModal()"
+                        data-i18n="profile.cancel">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="footer.rights">&copy; 2025 Mansap. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/js/translations.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/application-status.js"></script>
+    <script>
+        // Проверяем авторизацию и загружаем профиль
+        if (!isAuthenticated()) {
+            window.location.href = '/login.html';
+        } else {
+            checkAuth(); // Show role-based navbar links
+            loadProfile();
+        }
+
+        // Show "Мои вакансии" link for employers
+        const user = getUser();
+        if (user && user.role === 'EMPLOYER') {
+            document.getElementById('myVacanciesLink').style.display = 'block';
+        }
+
+        // Show "Мои заявки" link for students
+        if (user && user.role === 'STUDENT') {
+            document.getElementById('myApplicationsLink').style.display = 'block';
+        }
+
+        // Обработчики форм
+        document.getElementById('studentProfileForm')?.addEventListener('submit', handleUpdateStudentProfile);
+        document.getElementById('employerProfileForm')?.addEventListener('submit', handleUpdateEmployerProfile);
+
+        function updateFileName(input) {
+            const fileNameDisplay = document.getElementById('fileNameDisplay');
+            if (input.files && input.files.length > 0) {
+                fileNameDisplay.textContent = input.files[0].name;
+                fileNameDisplay.style.color = 'var(--text-dark)';
+                document.getElementById('removeAvatarBtn').style.display = 'flex';
+                document.getElementById('removeAvatarFlag').value = 'false';
+            } else {
+                fileNameDisplay.setAttribute('data-i18n', 'profile.avatar_no_file');
+                fileNameDisplay.textContent = t('profile.avatar_no_file');
+                fileNameDisplay.style.color = 'var(--text-secondary)';
+            }
+        }
+
+        function removeAvatar() {
+            const input = document.getElementById('editAvatarFile');
+            input.value = '';
+
+            const fileNameDisplay = document.getElementById('fileNameDisplay');
+            fileNameDisplay.setAttribute('data-i18n', 'profile.avatar_no_file');
+            fileNameDisplay.textContent = t('profile.avatar_no_file');
+            fileNameDisplay.style.color = 'var(--text-secondary)';
+
+            document.getElementById('editAvatarPreview').innerHTML = '👤';
+            document.getElementById('removeAvatarBtn').style.display = 'none';
+            document.getElementById('removeAvatarFlag').value = 'true';
+        }
+    </script>
+</body>
+
+</html>

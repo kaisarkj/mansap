@@ -1,0 +1,78 @@
+﻿./mvnw : WARNING: A 
+terminally 
+deprecated method in 
+sun.misc.Unsafe has 
+been called
+строка:1 знак:1
++ ./mvnw clean 
+compile > 
+build_output_3.txt 
+2>&1
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (WARNING   
+ : A term...has b    
+een called:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+WARNING: sun.misc.Uns
+afe::staticFieldBase 
+has been called by co
+m.google.inject.inter
+nal.aop.HiddenClassDe
+finer (file:/C:/Users
+/kurba/.m2/wrapper/di
+sts/apache-maven-3.9.
+11/03d7e36a140982eea4
+8e22c1dcac01d8862b255
+0b2939e09a0809bbc5182
+a5bc/lib/guice-5.1.0-
+classes.jar)
+WARNING: Please 
+consider reporting 
+this to the 
+maintainers of class 
+com.google.inject.int
+ernal.aop.HiddenClass
+Definer
+WARNING: sun.misc.Uns
+afe::staticFieldBase 
+will be removed in a 
+future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.jobportal:job-portal >----------------------
+[INFO] Building job-portal 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ job-portal ---
+[INFO] Deleting C:\Users\kurba\OneDrive\╨рсюўшщ ёЄюы\java_project-main\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ job-portal ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 24 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ job-portal ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 47 source files with javac [debug parameters release 17] to target\classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.107 s
+[INFO] Finished at: 2026-02-25T15:37:13+06:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project job-portal: Fatal error compiling: java.lang.ExceptionInInitializerError: com.sun.tools.javac.code.TypeTag :: UNKNOWN -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

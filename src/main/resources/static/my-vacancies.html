@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои вакансии - Mansap</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/index.html" style="text-decoration: none; color: inherit;">
+                    <h2>Mansap</h2>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <div class="lang-switcher">
+                    <a href="#" onclick="changeLanguage('kk')" id="lang-kk" class="lang-link">KZ</a>
+                    <a href="#" onclick="changeLanguage('en')" id="lang-en" class="lang-link">EN</a>
+                    <a href="#" onclick="changeLanguage('ru')" id="lang-ru" class="lang-link">RU</a>
+                </div>
+                <a href="/index.html" data-i18n="nav.home">Главная</a>
+                <a href="/vacancies.html" data-i18n="nav.vacancies">Вакансии</a>
+                <a id="myVacanciesLink" href="/my-vacancies.html" style="display: none;"
+                    data-i18n="nav.my_vacancies">Мои вакансии</a>
+                <a id="myApplicationsLink" href="/my-applications.html" style="display: none;"
+                    data-i18n="nav.my_applications">Мои заявки</a>
+                <a href="/profile.html" data-i18n="nav.profile">Профиль</a>
+                <a href="#" class="btn-outline" onclick="logout()" data-i18n="nav.logout">Выход</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="container">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark);"
+                        data-i18n="my_vacancies.title">
+                        📋 Мои вакансии
+                    </h1>
+                    <button class="btn-primary" onclick="window.location.href='/create-vacancy.html'"
+                        data-i18n="my_vacancies.create_btn">
+                        ➕ Создать вакансию
+                    </button>
+                </div>
+
+                <div id="loadingVacancies" class="loading">
+                    <div class="spinner"></div>
+                    <p data-i18n="my_vacancies.loading">Загрузка вакансий...</p>
+                </div>
+
+                <div id="vacanciesContent" style="display: none;">
+                    <div id="myVacanciesList"></div>
+
+                    <div id="emptyState"
+                        style="display: none; text-align: center; padding: 4rem 2rem; background: white; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.08);">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">📝</div>
+                        <h3 style="color: var(--text-dark); margin-bottom: 1rem;" data-i18n="my_vacancies.empty_title">У
+                            вас пока нет вакансий</h3>
+                        <p style="color: var(--text-light); margin-bottom: 2rem;" data-i18n="my_vacancies.empty_desc">
+                            Создайте свою первую вакансию, чтобы
+                            начать поиск кандидатов</p>
+                        <button class="btn-primary" onclick="window.location.href='/create-vacancy.html'"
+                            data-i18n="my_vacancies.create_first_btn">
+                            ➕ Создать первую вакансию
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для просмотра заявок -->
+    <div id="vacancyModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeVacancyModal()">×</span>
+            <div id="modalVacancyDetails"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для просмотра профиля студента -->
+    <div id="studentProfileModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 900px;">
+            <span class="modal-close" onclick="closeStudentProfileModal()">×</span>
+            <div id="studentProfileContent"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для принятия заявки -->
+    <div id="acceptModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="modal-close" onclick="closeAcceptModal()">&times;</span>
+            <h2 data-i18n="profile.modal_accept_title">✅ Принять кандидата</h2>
+            <form id="acceptForm" onsubmit="submitAcceptApplication(event)">
+                <div class="form-group">
+                    <label data-i18n="profile.accept_message_label">Сообщение кандидату *</label>
+                    <textarea id="acceptMessage" rows="4" required data-i18n="profile.accept_message_placeholder"
+                        placeholder="Поздравляем! Мы рады сообщить, что ваша заявка одобрена..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="profile.interview_time">Дата и время собеседования *</label>
+                    <input type="datetime-local" id="interviewTime" required>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;"
+                        data-i18n="profile.send">Отправить</button>
+                    <button type="button" class="btn-outline" style="flex: 1;" onclick="closeAcceptModal()"
+                        data-i18n="profile.cancel">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для отклонения заявки -->
+    <div id="rejectModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="modal-close" onclick="closeRejectModal()">&times;</span>
+            <h2 data-i18n="profile.modal_reject_title">❌ Отклонить заявку</h2>
+            <form id="rejectForm" onsubmit="submitRejectApplication(event)">
+                <div class="form-group">
+                    <label data-i18n="profile.reject_msg">Сообщение кандидату (необязательно)</label>
+                    <textarea id="rejectMessage" rows="4" data-i18n="profile.reject_message_placeholder"
+                        placeholder="Спасибо за вашу заявку. К сожалению, в данный момент..."></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1; background: #F44336;"
+                        data-i18n="my_vacancies.reject_btn">Отклонить</button>
+                    <button type="button" class="btn-outline" style="flex: 1;" onclick="closeRejectModal()"
+                        data-i18n="profile.cancel">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="footer.rights">&copy; 2025 Mansap. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/js/translations.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/application-status.js"></script>
+    <script>
+        // Проверяем авторизацию
+        if (!isAuthenticated()) {
+            window.location.href = '/login.html';
+        }
+
+        // Проверяем роль пользователя
+        const user = getUser();
+        if (user.role !== 'EMPLOYER') {
+            alert(t('app.access_denied') || 'Доступ запрещен. Эта страница только для работодателей.');
+            window.location.href = '/index.html';
+        }
+
+        // Показываем ссылку "Мои вакансии" в навбаре
+        if (user.role === 'EMPLOYER') {
+            document.getElementById('myVacanciesLink').style.display = 'block';
+        }
+
+        // Загружаем вакансии при загрузке страницы
+        loadMyVacancies();
+    </script>
+</body>
+
+</html>

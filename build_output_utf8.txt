@@ -1,0 +1,52 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.jobportal:job-portal >----------------------
+[INFO] Building job-portal 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ job-portal ---
+[INFO] Deleting C:\Users\kurba\OneDrive\╨рсюўшщ ёЄюы\java_project-main\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ job-portal ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 24 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ job-portal ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 47 source files with javac [debug parameters release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/config/SecurityConfig.java:[29,44] variable customUserDetailsService not initialized in the default constructor
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/config/SecurityConfig.java:[30,43] variable jwtAuthenticationFilter not initialized in the default constructor
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ForgotPasswordController.java:[34,60] cannot find symbol
+  symbol:   method getToken()
+  location: variable request of type com.jobportal.controller.ForgotPasswordController.ResetPasswordRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ForgotPasswordController.java:[34,80] cannot find symbol
+  symbol:   method getNewPassword()
+  location: variable request of type com.jobportal.controller.ForgotPasswordController.ResetPasswordRequest
+[INFO] 4 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.746 s
+[INFO] Finished at: 2026-02-25T16:17:10+06:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project job-portal: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/config/SecurityConfig.java:[29,44] variable customUserDetailsService not initialized in the default constructor
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/config/SecurityConfig.java:[30,43] variable jwtAuthenticationFilter not initialized in the default constructor
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ForgotPasswordController.java:[34,60] cannot find symbol
+[ERROR]   symbol:   method getToken()
+[ERROR]   location: variable request of type com.jobportal.controller.ForgotPasswordController.ResetPasswordRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ForgotPasswordController.java:[34,80] cannot find symbol
+[ERROR]   symbol:   method getNewPassword()
+[ERROR]   location: variable request of type com.jobportal.controller.ForgotPasswordController.ResetPasswordRequest
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

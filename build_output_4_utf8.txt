@@ -1,0 +1,681 @@
+﻿./mvnw : WARNING: A 
+terminally 
+deprecated method in 
+sun.misc.Unsafe has 
+been called
+строка:1 знак:1
++ ./mvnw clean 
+compile > 
+build_output_4.txt 
+2>&1
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (WARNING   
+ : A term...has b    
+een called:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+WARNING: sun.misc.Uns
+afe::staticFieldBase 
+has been called by co
+m.google.inject.inter
+nal.aop.HiddenClassDe
+finer (file:/C:/Users
+/kurba/.m2/wrapper/di
+sts/apache-maven-3.9.
+11/03d7e36a140982eea4
+8e22c1dcac01d8862b255
+0b2939e09a0809bbc5182
+a5bc/lib/guice-5.1.0-
+classes.jar)
+WARNING: Please 
+consider reporting 
+this to the 
+maintainers of class 
+com.google.inject.int
+ernal.aop.HiddenClass
+Definer
+WARNING: sun.misc.Uns
+afe::staticFieldBase 
+will be removed in a 
+future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.jobportal:job-portal >----------------------
+[INFO] Building job-portal 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ job-portal ---
+[INFO] Deleting C:\Users\kurba\OneDrive\╨рсюўшщ ёЄюы\java_project-main\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ job-portal ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 24 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ job-portal ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 47 source files with javac [debug parameters release 17] to target\classes
+[INFO] Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/config/SecurityConfig.java:[39,80] incompatible types: com.jobportal.security.CustomUserDetailsService cannot be converted to org.springframework.security.crypto.password.PasswordEncoder
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/security/JwtTokenProvider.java:[33,53] cannot find symbol
+  symbol:   method getId()
+  location: variable userPrincipal of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AdminService.java:[44,31] cannot find symbol
+  symbol:   method getIsActive()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AdminService.java:[67,16] cannot find symbol
+  symbol:   method setStatus(com.jobportal.model.Vacancy.VacancyStatus)
+  location: variable vacancy of type com.jobportal.model.Vacancy
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AdminService.java:[75,16] cannot find symbol
+  symbol:   method setStatus(com.jobportal.model.Vacancy.VacancyStatus)
+  location: variable vacancy of type com.jobportal.model.Vacancy
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ApplicationController.java:[38,102] cannot find symbol
+  symbol:   method getId()
+  location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ApplicationController.java:[51,93] cannot find symbol
+  symbol:   method getId()
+  location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ApplicationController.java:[65,109] cannot find symbol
+  symbol:   method getId()
+  location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ApplicationController.java:[78,91] cannot find symbol
+  symbol:   method getId()
+  location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ApplicationController.java:[98,72] cannot find symbol
+  symbol:   method getId()
+  location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ApplicationController.java:[112,61] cannot find symbol
+  symbol:   method getId()
+  location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[35,31] cannot find symbol
+  symbol:   method getVacancyId()
+  location: variable applicationDTO of type com.jobportal.dto.ApplicationDTO
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[35,55] cannot find symbol
+  symbol:   method getId()
+  location: variable student of type com.jobportal.model.StudentProfile
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[40,68] cannot find symbol
+  symbol:   method getVacancyId()
+  location: variable applicationDTO of type com.jobportal.dto.ApplicationDTO
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[43,21] cannot find symbol
+  symbol:   method getIsActive()
+  location: variable vacancy of type com.jobportal.model.Vacancy
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[49,20] cannot find symbol
+  symbol:   method setVacancy(com.jobportal.model.Vacancy)
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[50,20] cannot find symbol
+  symbol:   method setStudent(com.jobportal.model.StudentProfile)
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[51,50] cannot find symbol
+  symbol:   method getCoverLetter()
+  location: variable applicationDTO of type com.jobportal.dto.ApplicationDTO
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[52,20] cannot find symbol
+  symbol:   method setStatus(com.jobportal.model.Application.ApplicationStatus)
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[62,81] cannot find symbol
+  symbol:   method getId()
+  location: variable student of type com.jobportal.model.StudentProfile
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[73,21] cannot find symbol
+  symbol:   method getEmployer()
+  location: variable vacancy of type com.jobportal.model.Vacancy
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[90,25] cannot find symbol
+  symbol:   method getVacancy()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[94,20] cannot find symbol
+  symbol:   method setStatus(com.jobportal.model.Application.ApplicationStatus)
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[95,20] cannot find symbol
+  symbol:   method setReviewedAt(java.time.LocalDateTime)
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[96,20] cannot find symbol
+  symbol:   method setEmployerMessage(java.lang.String)
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[99,24] cannot find symbol
+  symbol:   method getStatus()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[101,24] cannot find symbol
+  symbol:   method setInterviewTime(java.time.LocalDateTime)
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[102,31] cannot find symbol
+  symbol:   method getStatus()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[104,24] cannot find symbol
+  symbol:   method setInterviewTime(<nulltype>)
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[116,40] cannot find symbol
+  symbol:   method getStudent()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[117,41] cannot find symbol
+  symbol:   method getVacancy()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[132,25] cannot find symbol
+  symbol:   method getStudent()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[137,24] cannot find symbol
+  symbol:   method getStatus()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[146,30] cannot find symbol
+  symbol:   method getId()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[147,37] cannot find symbol
+  symbol:   method getVacancy()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[148,37] cannot find symbol
+  symbol:   method getStudent()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[149,39] cannot find symbol
+  symbol:   method getStudent()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[150,28] cannot find symbol
+  symbol:   method getStudent()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[151,40] cannot find symbol
+  symbol:   method getStudent()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[152,40] cannot find symbol
+  symbol:   method getStudent()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[153,39] cannot find symbol
+  symbol:   method getCoverLetter()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[154,34] cannot find symbol
+  symbol:   method getStatus()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[155,37] cannot find symbol
+  symbol:   method getAppliedAt()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[156,38] cannot find symbol
+  symbol:   method getReviewedAt()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[157,43] cannot find symbol
+  symbol:   method getEmployerMessage()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[158,41] cannot find symbol
+  symbol:   method getInterviewTime()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[159,40] cannot find symbol
+  symbol:   method getVacancy()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[160,38] cannot find symbol
+  symbol:   method getVacancy()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[161,39] cannot find symbol
+  symbol:   method getVacancy()
+  location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/security/UserPrincipal.java:[24,58] cannot find symbol
+  symbol:   method getRole()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/security/UserPrincipal.java:[30,21] cannot find symbol
+  symbol:   method getPasswordHash()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/security/UserPrincipal.java:[29,21] cannot find symbol
+  symbol:   method getEmail()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/security/UserPrincipal.java:[28,21] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[37,49] cannot find symbol
+  symbol:   method getEmail()
+  location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[43,30] cannot find symbol
+  symbol:   method getEmail()
+  location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[44,60] cannot find symbol
+  symbol:   method getPassword()
+  location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[45,51] cannot find symbol
+  symbol:   method getRole()
+  location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[46,34] cannot find symbol
+  symbol:   method getFirstName()
+  location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[47,33] cannot find symbol
+  symbol:   method getLastName()
+  location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[48,30] cannot find symbol
+  symbol:   method getPhone()
+  location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[49,43] cannot find symbol
+  symbol:   method getLanguagePreference()
+  location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[50,13] cannot find symbol
+  symbol:   method setIsActive(boolean)
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[55,22] cannot find symbol
+  symbol:   method getRole()
+  location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[55,70] cannot find symbol
+  symbol:   method getRole()
+  location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[57,20] cannot find symbol
+  symbol:   method setUser(com.jobportal.model.User)
+  location: variable profile of type com.jobportal.model.StudentProfile
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[59,29] cannot find symbol
+  symbol:   method getRole()
+  location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[61,20] cannot find symbol
+  symbol:   method setUser(com.jobportal.model.User)
+  location: variable profile of type com.jobportal.model.EmployerProfile
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[67,64] cannot find symbol
+  symbol:   method getEmail()
+  location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[67,84] cannot find symbol
+  symbol:   method getPassword()
+  location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[71,47] cannot find symbol
+  symbol:   method getId()
+  location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[71,66] cannot find symbol
+  symbol:   method getEmail()
+  location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[72,26] cannot find symbol
+  symbol:   method getRole()
+  location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[72,54] cannot find symbol
+  symbol:   method getFirstName()
+  location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[72,80] cannot find symbol
+  symbol:   method getLastName()
+  location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[77,64] cannot find symbol
+  symbol:   method getEmail()
+  location: variable request of type com.jobportal.dto.LoginRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[77,84] cannot find symbol
+  symbol:   method getPassword()
+  location: variable request of type com.jobportal.dto.LoginRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[81,55] cannot find symbol
+  symbol:   method getEmail()
+  location: variable request of type com.jobportal.dto.LoginRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[84,18] cannot find symbol
+  symbol:   method getIsActive()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[88,42] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[88,56] cannot find symbol
+  symbol:   method getEmail()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[89,21] cannot find symbol
+  symbol:   method getRole()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[89,44] cannot find symbol
+  symbol:   method getFirstName()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[89,65] cannot find symbol
+  symbol:   method getLastName()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ForgotPasswordController.java:[34,60] cannot find symbol
+  symbol:   method getToken()
+  location: variable request of type com.jobportal.controller.ForgotPasswordController.ResetPasswordRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ForgotPasswordController.java:[34,80] cannot find symbol
+  symbol:   method getNewPassword()
+  location: variable request of type com.jobportal.controller.ForgotPasswordController.ResetPasswordRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/PasswordResetService.java:[53,30] cannot find symbol
+  symbol:   method getUser()
+  location: variable passToken of type com.jobportal.model.PasswordResetToken
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/PasswordResetService.java:[54,13] cannot find symbol
+  symbol:   method setPasswordHash(java.lang.String)
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/UserController.java:[36,77] cannot find symbol
+  symbol:   method getId()
+  location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/UserController.java:[49,62] cannot find symbol
+  symbol:   method getId()
+  location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/UserController.java:[65,47] cannot find symbol
+  symbol:   method getId()
+  location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/UserController.java:[82,47] cannot find symbol
+  symbol:   method getId()
+  location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/UserController.java:[98,78] cannot find symbol
+  symbol:   method getId()
+  location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/UserController.java:[111,80] cannot find symbol
+  symbol:   method getId()
+  location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[35,31] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[36,34] cannot find symbol
+  symbol:   method getEmail()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[37,38] cannot find symbol
+  symbol:   method getFirstName()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[38,37] cannot find symbol
+  symbol:   method getLastName()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[39,34] cannot find symbol
+  symbol:   method getPhone()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[40,38] cannot find symbol
+  symbol:   method getAvatarUrl()
+  location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[41,33] cannot find symbol
+  symbol:   method getRole()
+  location: variable user of type com.jobportal.model.User
+[INFO] 100 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.567 s
+[INFO] Finished at: 2026-02-25T15:50:16+06:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project job-portal: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/config/SecurityConfig.java:[39,80] incompatible types: com.jobportal.security.CustomUserDetailsService cannot be converted to org.springframework.security.crypto.password.PasswordEncoder
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/security/JwtTokenProvider.java:[33,53] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable userPrincipal of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AdminService.java:[44,31] cannot find symbol
+[ERROR]   symbol:   method getIsActive()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AdminService.java:[67,16] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.jobportal.model.Vacancy.VacancyStatus)
+[ERROR]   location: variable vacancy of type com.jobportal.model.Vacancy
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AdminService.java:[75,16] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.jobportal.model.Vacancy.VacancyStatus)
+[ERROR]   location: variable vacancy of type com.jobportal.model.Vacancy
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ApplicationController.java:[38,102] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ApplicationController.java:[51,93] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ApplicationController.java:[65,109] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ApplicationController.java:[78,91] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ApplicationController.java:[98,72] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ApplicationController.java:[112,61] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[35,31] cannot find symbol
+[ERROR]   symbol:   method getVacancyId()
+[ERROR]   location: variable applicationDTO of type com.jobportal.dto.ApplicationDTO
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[35,55] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable student of type com.jobportal.model.StudentProfile
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[40,68] cannot find symbol
+[ERROR]   symbol:   method getVacancyId()
+[ERROR]   location: variable applicationDTO of type com.jobportal.dto.ApplicationDTO
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[43,21] cannot find symbol
+[ERROR]   symbol:   method getIsActive()
+[ERROR]   location: variable vacancy of type com.jobportal.model.Vacancy
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[49,20] cannot find symbol
+[ERROR]   symbol:   method setVacancy(com.jobportal.model.Vacancy)
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[50,20] cannot find symbol
+[ERROR]   symbol:   method setStudent(com.jobportal.model.StudentProfile)
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[51,50] cannot find symbol
+[ERROR]   symbol:   method getCoverLetter()
+[ERROR]   location: variable applicationDTO of type com.jobportal.dto.ApplicationDTO
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[52,20] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.jobportal.model.Application.ApplicationStatus)
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[62,81] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable student of type com.jobportal.model.StudentProfile
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[73,21] cannot find symbol
+[ERROR]   symbol:   method getEmployer()
+[ERROR]   location: variable vacancy of type com.jobportal.model.Vacancy
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[90,25] cannot find symbol
+[ERROR]   symbol:   method getVacancy()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[94,20] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.jobportal.model.Application.ApplicationStatus)
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[95,20] cannot find symbol
+[ERROR]   symbol:   method setReviewedAt(java.time.LocalDateTime)
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[96,20] cannot find symbol
+[ERROR]   symbol:   method setEmployerMessage(java.lang.String)
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[99,24] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[101,24] cannot find symbol
+[ERROR]   symbol:   method setInterviewTime(java.time.LocalDateTime)
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[102,31] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[104,24] cannot find symbol
+[ERROR]   symbol:   method setInterviewTime(<nulltype>)
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[116,40] cannot find symbol
+[ERROR]   symbol:   method getStudent()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[117,41] cannot find symbol
+[ERROR]   symbol:   method getVacancy()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[132,25] cannot find symbol
+[ERROR]   symbol:   method getStudent()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[137,24] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[146,30] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[147,37] cannot find symbol
+[ERROR]   symbol:   method getVacancy()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[148,37] cannot find symbol
+[ERROR]   symbol:   method getStudent()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[149,39] cannot find symbol
+[ERROR]   symbol:   method getStudent()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[150,28] cannot find symbol
+[ERROR]   symbol:   method getStudent()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[151,40] cannot find symbol
+[ERROR]   symbol:   method getStudent()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[152,40] cannot find symbol
+[ERROR]   symbol:   method getStudent()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[153,39] cannot find symbol
+[ERROR]   symbol:   method getCoverLetter()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[154,34] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[155,37] cannot find symbol
+[ERROR]   symbol:   method getAppliedAt()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[156,38] cannot find symbol
+[ERROR]   symbol:   method getReviewedAt()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[157,43] cannot find symbol
+[ERROR]   symbol:   method getEmployerMessage()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[158,41] cannot find symbol
+[ERROR]   symbol:   method getInterviewTime()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[159,40] cannot find symbol
+[ERROR]   symbol:   method getVacancy()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[160,38] cannot find symbol
+[ERROR]   symbol:   method getVacancy()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/ApplicationService.java:[161,39] cannot find symbol
+[ERROR]   symbol:   method getVacancy()
+[ERROR]   location: variable application of type com.jobportal.model.Application
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/security/UserPrincipal.java:[24,58] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/security/UserPrincipal.java:[30,21] cannot find symbol
+[ERROR]   symbol:   method getPasswordHash()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/security/UserPrincipal.java:[29,21] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/security/UserPrincipal.java:[28,21] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[37,49] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[43,30] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[44,60] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[45,51] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[46,34] cannot find symbol
+[ERROR]   symbol:   method getFirstName()
+[ERROR]   location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[47,33] cannot find symbol
+[ERROR]   symbol:   method getLastName()
+[ERROR]   location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[48,30] cannot find symbol
+[ERROR]   symbol:   method getPhone()
+[ERROR]   location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[49,43] cannot find symbol
+[ERROR]   symbol:   method getLanguagePreference()
+[ERROR]   location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[50,13] cannot find symbol
+[ERROR]   symbol:   method setIsActive(boolean)
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[55,22] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[55,70] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[57,20] cannot find symbol
+[ERROR]   symbol:   method setUser(com.jobportal.model.User)
+[ERROR]   location: variable profile of type com.jobportal.model.StudentProfile
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[59,29] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[61,20] cannot find symbol
+[ERROR]   symbol:   method setUser(com.jobportal.model.User)
+[ERROR]   location: variable profile of type com.jobportal.model.EmployerProfile
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[67,64] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[67,84] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable request of type com.jobportal.dto.RegisterRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[71,47] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[71,66] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[72,26] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[72,54] cannot find symbol
+[ERROR]   symbol:   method getFirstName()
+[ERROR]   location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[72,80] cannot find symbol
+[ERROR]   symbol:   method getLastName()
+[ERROR]   location: variable savedUser of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[77,64] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable request of type com.jobportal.dto.LoginRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[77,84] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable request of type com.jobportal.dto.LoginRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[81,55] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable request of type com.jobportal.dto.LoginRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[84,18] cannot find symbol
+[ERROR]   symbol:   method getIsActive()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[88,42] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[88,56] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[89,21] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[89,44] cannot find symbol
+[ERROR]   symbol:   method getFirstName()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/AuthService.java:[89,65] cannot find symbol
+[ERROR]   symbol:   method getLastName()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ForgotPasswordController.java:[34,60] cannot find symbol
+[ERROR]   symbol:   method getToken()
+[ERROR]   location: variable request of type com.jobportal.controller.ForgotPasswordController.ResetPasswordRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/ForgotPasswordController.java:[34,80] cannot find symbol
+[ERROR]   symbol:   method getNewPassword()
+[ERROR]   location: variable request of type com.jobportal.controller.ForgotPasswordController.ResetPasswordRequest
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/PasswordResetService.java:[53,30] cannot find symbol
+[ERROR]   symbol:   method getUser()
+[ERROR]   location: variable passToken of type com.jobportal.model.PasswordResetToken
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/PasswordResetService.java:[54,13] cannot find symbol
+[ERROR]   symbol:   method setPasswordHash(java.lang.String)
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/UserController.java:[36,77] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/UserController.java:[49,62] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/UserController.java:[65,47] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/UserController.java:[82,47] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/UserController.java:[98,78] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/controller/UserController.java:[111,80] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable currentUser of type com.jobportal.security.UserPrincipal
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[35,31] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[36,34] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[37,38] cannot find symbol
+[ERROR]   symbol:   method getFirstName()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[38,37] cannot find symbol
+[ERROR]   symbol:   method getLastName()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[39,34] cannot find symbol
+[ERROR]   symbol:   method getPhone()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[40,38] cannot find symbol
+[ERROR]   symbol:   method getAvatarUrl()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] /C:/Users/kurba/OneDrive/╨рсюўшщ ёЄюы/java_project-main/src/main/java/com/jobportal/service/UserService.java:[41,33] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable user of type com.jobportal.model.User
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

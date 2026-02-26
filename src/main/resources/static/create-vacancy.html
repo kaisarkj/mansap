@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать вакансию - Mansap</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/index.html" style="text-decoration: none; color: inherit;">
+                    <h2>Mansap</h2>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <div class="lang-switcher">
+                    <a href="#" onclick="changeLanguage('kk')" id="lang-kk" class="lang-link">KZ</a>
+                    <a href="#" onclick="changeLanguage('en')" id="lang-en" class="lang-link">EN</a>
+                    <a href="#" onclick="changeLanguage('ru')" id="lang-ru" class="lang-link">RU</a>
+                </div>
+                <a href="/index.html" data-i18n="nav.home">Главная</a>
+                <a href="/vacancies.html" data-i18n="nav.vacancies">Вакансии</a>
+                <a id="myVacanciesLink" href="/my-vacancies.html" style="display: none;"
+                    data-i18n="nav.my_vacancies">Мои вакансии</a>
+                <a href="/profile.html" data-i18n="nav.profile">Профиль</a>
+                <a href="#" class="btn-outline" onclick="logout()" data-i18n="nav.logout">Выход</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-container" style="min-height: auto; padding: 3rem 0;">
+        <div class="container">
+            <div class="auth-box" style="max-width: 800px;">
+                <h2 data-i18n="create_vacancy.title">Создать новую вакансию</h2>
+                <form id="createVacancyForm">
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.title_kk">Название вакансии (Қазақша) *</label>
+                        <input type="text" id="titleKk" required data-i18n="create_vacancy.title_kk_placeholder"
+                            placeholder="Java әзірлеуші">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.title_ru">Название вакансии (Русский)</label>
+                        <input type="text" id="titleRu" data-i18n="create_vacancy.title_ru_placeholder"
+                            placeholder="Java разработчик">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.title_en">Название вакансии (English)</label>
+                        <input type="text" id="titleEn" data-i18n="create_vacancy.title_en_placeholder"
+                            placeholder="Java Developer">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.desc_kk">Описание (Қазақша) *</label>
+                        <textarea id="descriptionKk" required rows="5" data-i18n="create_vacancy.desc_kk_placeholder"
+                            placeholder="Бос орынның толық сипаттамасы..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.desc_ru">Описание (Русский)</label>
+                        <textarea id="descriptionRu" rows="5" data-i18n="create_vacancy.desc_ru_placeholder"
+                            placeholder="Подробное описание вакансии..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.desc_en">Описание (English)</label>
+                        <textarea id="descriptionEn" rows="5" data-i18n="create_vacancy.desc_en_placeholder"
+                            placeholder="Detailed job description..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.type">Тип вакансии *</label>
+                        <select id="type" required>
+                            <option value="INTERNSHIP" data-i18n="filter.type_intern">Стажировка</option>
+                            <option value="FULL_TIME" data-i18n="filter.type_full">Полная занятость</option>
+                            <option value="PART_TIME" data-i18n="filter.type_part">Частичная занятость</option>
+                            <option value="REMOTE" data-i18n="filter.type_remote">Удаленная работа</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.location">Локация *</label>
+                        <input type="text" id="location" required data-i18n="create_vacancy.location_placeholder"
+                            placeholder="Алматы">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.salary_min">Минимальная зарплата</label>
+                        <input type="number" id="salaryMin" data-i18n="create_vacancy.salary_placeholder"
+                            placeholder="100000">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.salary_max">Максимальная зарплата</label>
+                        <input type="number" id="salaryMax" data-i18n="create_vacancy.salary_placeholder"
+                            placeholder="150000">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.currency">Валюта</label>
+                        <select id="currency">
+                            <option value="KZT" data-i18n="common.currency_kzt">KZT (Тенге)</option>
+                            <option value="USD" data-i18n="common.currency_usd">USD (Доллар)</option>
+                            <option value="EUR" data-i18n="common.currency_eur">EUR (Евро)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.skills">Требуемые навыки (через запятую)</label>
+                        <input type="text" id="requiredSkills" data-i18n="create_vacancy.skills_placeholder"
+                            placeholder="Java, Spring Boot, PostgreSQL">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.experience">Опыт работы (лет)</label>
+                        <input type="number" id="experienceYears" min="0" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="create_vacancy.deadline">Срок подачи заявок</label>
+                        <input type="date" id="deadline">
+                    </div>
+
+                    <div id="errorMessage" class="error-message"></div>
+                    <div id="successMessage" class="success-message"></div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%;"
+                        data-i18n="create_vacancy.submit_btn">✨ Создать вакансию</button>
+                </form>
+
+                <div class="form-footer">
+                    <a href="/my-vacancies.html" data-i18n="create_vacancy.back_btn">← Вернуться к вакансиям</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="footer.rights">&copy; 2025 Mansap. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/js/translations.js"></script>
+    <script src="/js/app.js"></script>
+    <script>
+        // Проверяем авторизацию
+        if (!isAuthenticated()) {
+            window.location.href = '/login.html';
+        }
+
+        document.getElementById('createVacancyForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const skills = document.getElementById('requiredSkills').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(s => s);
+
+            const data = {
+                titleRu: document.getElementById('titleRu').value,
+                titleKk: document.getElementById('titleKk').value || null,
+                titleEn: document.getElementById('titleEn').value || null,
+                descriptionRu: document.getElementById('descriptionRu').value,
+                descriptionKk: document.getElementById('descriptionKk').value || null,
+                descriptionEn: document.getElementById('descriptionEn').value || null,
+                type: document.getElementById('type').value,
+                location: document.getElementById('location').value,
+                salaryMin: parseFloat(document.getElementById('salaryMin').value) || null,
+                salaryMax: parseFloat(document.getElementById('salaryMax').value) || null,
+                currency: document.getElementById('currency').value,
+                requiredSkills: skills,
+                experienceYears: parseInt(document.getElementById('experienceYears').value) || 0,
+                deadline: document.getElementById('deadline').value || null
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/vacancies`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${getToken()}`
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    showSuccess('successMessage', t('create_vacancy.success_msg') || 'Вакансия успешно создана! Перенаправление...');
+                    setTimeout(() => {
+                        window.location.href = '/my-vacancies.html';
+                    }, 2000);
+                } else {
+                    const error = await response.json();
+                    showError('errorMessage', error.message || t('create_vacancy.error_msg') || 'Ошибка создания вакансии');
+                }
+            } catch (error) {
+                console.error('Error creating vacancy:', error);
+                showError('errorMessage', t('create_vacancy.error_server') || 'Ошибка подключения к серверу');
+            }
+        });
+    </script>
+</body>
+
+</html>

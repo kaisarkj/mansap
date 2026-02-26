@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="admin.title">Админ панель - Mansap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --sidebar-width: 280px;
+            --header-height: 70px;
+        }
+
+        body {
+            background-color: #f3f4f6;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.02);
+        }
+
+        .sidebar-header {
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .sidebar-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .sidebar-menu {
+            padding: 1.5rem 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .admin-menu-item {
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .admin-menu-item:hover {
+            background: #f8fafc;
+            color: var(--primary-color);
+        }
+
+        .admin-menu-item.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            color: var(--primary-color);
+            border-color: rgba(99, 102, 241, 0.1);
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .user-mini-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .mini-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Main Content */
+        .admin-main {
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f5f9;
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0.25rem 0;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Tables */
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid #f1f5f9;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .data-table th {
+            background: #f8fafc;
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: var(--text-dark);
+            vertical-align: middle;
+        }
+
+        .data-table tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Badges */
+        .status-badge {
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .role-badge {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        /* Buttons */
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .btn-danger-outline {
+            background: white;
+            border-color: #fee2e2;
+            color: #ef4444;
+        }
+
+        .btn-danger-outline:hover {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        .btn-success-outline {
+            background: white;
+            border-color: #dcfce7;
+            color: #10b981;
+        }
+
+        .btn-success-outline:hover {
+            background: #dcfce7;
+            border-color: #10b981;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="sidebar-logo">Mansap Admin</a>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="admin-menu-item active" onclick="showSection('dashboard')" id="menu-dashboard">
+                <span style="font-size: 1.2rem;"></span>
+                <span data-i18n="admin.menu_dashboard">Dashboard</span>
+            </div>
+            <div class="admin-menu-item" onclick="showSection('users')" id="menu-users">
+                <span style="font-size: 1.2rem;"></span>
+                <span data-i18n="admin.menu_users">Users</span>
+            </div>
+            <div class="admin-menu-item" onclick="showSection('vacancies')" id="menu-vacancies">
+                <span style="font-size: 1.2rem;"></span>
+                <span data-i18n="admin.menu_vacancies">Vacancies</span>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-mini-profile">
+                <div class="mini-avatar">A</div>
+                <div style="flex: 1; overflow: hidden;">
+                    <div
+                        style="font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        Administrator</div>
+                    <div style="font-size: 0.75rem; color: var(--text-light);"></div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <a href="index.html" class="admin-menu-item"
+                    style="flex: 1; justify-content: center; background: #f1f5f9;">
+                    <span data-i18n="nav.home">Home</span>
+                </a>
+                <div onclick="logout()" class="admin-menu-item"
+                    style="flex: 1; justify-content: center; background: #fee2e2; color: #991b1b;">
+                    <span data-i18n="nav.logout">Logout</span>
+                </div>
+            </div>
+            <div class="lang-switcher" style="margin-top: 1rem; justify-content: center; display: flex; gap: 1rem;">
+                <a href="#" class="lang-link" id="lang-kk" onclick="changeLanguage('kk')">KZ</a>
+                <a href="#" class="lang-link active" id="lang-ru" onclick="changeLanguage('ru')">RU</a>
+                <a href="#" class="lang-link" id="lang-en" onclick="changeLanguage('en')">EN</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+        <!-- Header -->
+        <div class="admin-header">
+            <h1 class="page-title" id="pageTitle" data-i18n="admin.dashboard_title">System Overview</h1>
+            <div style="font-size: 0.9rem; color: var(--text-light);" id="currentDate"></div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="section-dashboard" class="animate-fade-in">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e0e7ff; color: #4f46e5;"></div>
+                    <div>
+                        <p class="stat-label" data-i18n="admin.stat_users">Total Users</p>
+                        <p class="stat-value" id="stat-total-users">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #dcfce7; color: #166534;"></div>
+                    <div>
+                        <p class="stat-label" data-i18n="admin.stat_students">Students</p>
+                        <p class="stat-value" id="stat-students">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fef3c7; color: #b45309;"></div>
+                    <div>
+                        <p class="stat-label" data-i18n="admin.stat_employers">Employers</p>
+                        <p class="stat-value" id="stat-employers">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fae8ff; color: #86198f;"></div>
+                    <div>
+                        <p class="stat-label" data-i18n="admin.stat_vacancies">Total Vacancies</p>
+                        <p class="stat-value" id="stat-vacancies">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #ffe4e6; color: #be123c;"></div>
+                    <div>
+                        <p class="stat-label" data-i18n="admin.stat_applications">Applications</p>
+                        <p class="stat-value" id="stat-applications">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Section -->
+        <div id="section-users" style="display: none;" class="animate-fade-in">
+            <div class="table-container">
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="admin.table_id">ID</th>
+                                <th data-i18n="admin.table_email">Email</th>
+                                <th data-i18n="admin.table_role">Role</th>
+                                <th data-i18n="admin.table_status">Status</th>
+                                <th data-i18n="admin.table_actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vacancies Section -->
+        <div id="section-vacancies" style="display: none;" class="animate-fade-in">
+            <div class="table-container">
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="admin.table_id">ID</th>
+                                <th data-i18n="admin.table_title">Title</th>
+                                <th data-i18n="admin.table_company">Company</th>
+                                <th data-i18n="admin.table_id">Employer ID</th>
+                                <th data-i18n="admin.table_status">Status</th>
+                                <th data-i18n="admin.table_created">Created</th>
+                                <th data-i18n="admin.table_actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vacancies-table-body">
+                            <!-- Vacancies will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('ru-RU', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    </script>
+</body>
+
+</html>

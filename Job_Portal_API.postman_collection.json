@@ -1,0 +1,497 @@
+{
+	"info": {
+		"name": "Job Portal API",
+		"description": "Коллекция API для Job Portal - системы поиска работы и практики для студентов",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register Student",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"student@test.kz\",\n  \"password\": \"test123\",\n  \"role\": \"STUDENT\",\n  \"firstName\": \"Айбек\",\n  \"lastName\": \"Нурланов\",\n  \"phone\": \"+77001234567\",\n  \"languagePreference\": \"ru\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "Register Employer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"employer@test.kz\",\n  \"password\": \"test123\",\n  \"role\": \"EMPLOYER\",\n  \"firstName\": \"Сергей\",\n  \"lastName\": \"Ким\",\n  \"phone\": \"+77007654321\",\n  \"languagePreference\": \"ru\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"student@test.kz\",\n  \"password\": \"test123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/logout",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Vacancies",
+			"item": [
+				{
+					"name": "Get All Vacancies",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/vacancies/list?page=0&size=10",
+							"host": ["{{base_url}}"],
+							"path": ["vacancies", "list"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Vacancy by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/vacancies/1",
+							"host": ["{{base_url}}"],
+							"path": ["vacancies", "1"]
+						}
+					}
+				},
+				{
+					"name": "Search Vacancies",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/vacancies/search?keyword=java",
+							"host": ["{{base_url}}"],
+							"path": ["vacancies", "search"],
+							"query": [
+								{
+									"key": "keyword",
+									"value": "java"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Vacancy",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titleRu\": \"Стажер Java разработчик\",\n  \"titleKk\": \"Java әзірлеуші тәжірибеші\",\n  \"titleEn\": \"Java Developer Intern\",\n  \"descriptionRu\": \"Ищем мотивированного студента для стажировки в отделе разработки\",\n  \"descriptionKk\": \"Әзірлеу бөлімінде тәжірибе өту үшін мотивацияланған студентті іздейміз\",\n  \"descriptionEn\": \"Looking for a motivated student for an internship\",\n  \"type\": \"INTERNSHIP\",\n  \"location\": \"Алматы\",\n  \"salaryMin\": 100000,\n  \"salaryMax\": 150000,\n  \"currency\": \"KZT\",\n  \"requiredSkills\": [\"Java\", \"Spring Boot\", \"Git\"],\n  \"experienceYears\": 0,\n  \"deadline\": \"2025-12-31\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/vacancies",
+							"host": ["{{base_url}}"],
+							"path": ["vacancies"]
+						}
+					}
+				},
+				{
+					"name": "Update Vacancy",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titleRu\": \"Обновленное название\",\n  \"descriptionRu\": \"Обновленное описание\",\n  \"type\": \"INTERNSHIP\",\n  \"salaryMin\": 120000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/vacancies/1",
+							"host": ["{{base_url}}"],
+							"path": ["vacancies", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Vacancy",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/vacancies/1",
+							"host": ["{{base_url}}"],
+							"path": ["vacancies", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get My Vacancies",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/vacancies/my",
+							"host": ["{{base_url}}"],
+							"path": ["vacancies", "my"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Applications",
+			"item": [
+				{
+					"name": "Submit Application",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"vacancyId\": 1,\n  \"coverLetter\": \"Здравствуйте! Я заинтересован в этой позиции, потому что...\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/applications",
+							"host": ["{{base_url}}"],
+							"path": ["applications"]
+						}
+					}
+				},
+				{
+					"name": "Get My Applications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/applications/my",
+							"host": ["{{base_url}}"],
+							"path": ["applications", "my"]
+						}
+					}
+				},
+				{
+					"name": "Get Vacancy Applications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/applications/vacancy/1",
+							"host": ["{{base_url}}"],
+							"path": ["applications", "vacancy", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Application by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/applications/1",
+							"host": ["{{base_url}}"],
+							"path": ["applications", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Application Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"ACCEPTED\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/applications/1/status",
+							"host": ["{{base_url}}"],
+							"path": ["applications", "1", "status"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "User Profile",
+			"item": [
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users/profile",
+							"host": ["{{base_url}}"],
+							"path": ["users", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Новое имя\",\n  \"lastName\": \"Новая фамилия\",\n  \"phone\": \"+77009999999\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/profile",
+							"host": ["{{base_url}}"],
+							"path": ["users", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"oldPassword\": \"test123\",\n  \"newPassword\": \"newpassword123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/password",
+							"host": ["{{base_url}}"],
+							"path": ["users", "password"]
+						}
+					}
+				},
+				{
+					"name": "Change Language",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"language\": \"kk\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/language",
+							"host": ["{{base_url}}"],
+							"path": ["users", "language"]
+						}
+					}
+				},
+				{
+					"name": "Update Student Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"university\": \"Назарбаев Университет\",\n  \"faculty\": \"Инженерия\",\n  \"specialization\": \"Компьютерные науки\",\n  \"course\": 3,\n  \"graduationYear\": 2026,\n  \"gpa\": 3.85,\n  \"skills\": [\"Java\", \"Python\", \"Spring Boot\"],\n  \"bio\": \"Студент 3 курса, увлекаюсь веб-разработкой\",\n  \"linkedinUrl\": \"https://linkedin.com/in/username\",\n  \"githubUrl\": \"https://github.com/username\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/student-profile",
+							"host": ["{{base_url}}"],
+							"path": ["users", "student-profile"]
+						}
+					}
+				},
+				{
+					"name": "Update Employer Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"companyName\": \"Tech Solutions KZ\",\n  \"companyDescription\": \"Разработка ПО и IT консалтинг\",\n  \"industry\": \"IT\",\n  \"companySize\": \"50-100\",\n  \"website\": \"https://techsolutions.kz\",\n  \"address\": \"г. Алматы, ул. Абая 150\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/employer-profile",
+							"host": ["{{base_url}}"],
+							"path": ["users", "employer-profile"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080/api",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "your_jwt_token_here",
+			"type": "string"
+		}
+	]
+}

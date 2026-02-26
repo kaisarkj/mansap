@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вакансии - Mansap</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/index.html" style="text-decoration: none; color: inherit;">
+                    <h2>Mansap</h2>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <div class="lang-switcher">
+                    <a href="#" onclick="changeLanguage('kk')" id="lang-kk" class="lang-link">KZ</a>
+                    <a href="#" onclick="changeLanguage('en')" id="lang-en" class="lang-link">EN</a>
+                    <a href="#" onclick="changeLanguage('ru')" id="lang-ru" class="lang-link">RU</a>
+                </div>
+                <a href="/index.html" data-i18n="nav.home">Главная</a>
+                <a href="/vacancies.html" data-i18n="nav.vacancies">Вакансии</a>
+                <a id="myVacanciesLink" href="/my-vacancies.html" style="display: none;"
+                    data-i18n="nav.my_vacancies">Мои вакансии</a>
+                <a id="myApplicationsLink" href="/my-applications.html" style="display: none;"
+                    data-i18n="nav.my_applications">Мои заявки</a>
+                <a href="/profile.html" id="profileLink" style="display: none;" data-i18n="nav.profile">Профиль</a>
+                <a href="/login.html" class="btn-outline" id="loginLink" data-i18n="nav.login">Вход</a>
+                <a href="/register.html" class="btn-primary" id="registerLink" data-i18n="nav.register">Регистрация</a>
+                <a href="#" class="btn-outline" id="logoutLink" style="display: none;" onclick="logout()"
+                    data-i18n="nav.logout">Выход</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1 data-i18n="vacancies.search_title">Найдите работу мечты</h1>
+            <p><span data-i18n="vacancies.total_prefix">Более</span> <span id="totalVacancies">0</span> <span
+                    data-i18n="vacancies.total_suffix">активных вакансий</span></p>
+        </div>
+    </div>
+
+    <div class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" data-i18n="vacancies.search_placeholder"
+                        placeholder="Поиск по вакансиям (например: Java, Python, Менеджер...)">
+                    <button class="btn-primary" onclick="searchVacancies()" data-i18n="vacancies.search_btn">🔍
+                        Искать</button>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label data-i18n="filter.location">📍 Локация</label>
+                        <input type="text" id="filterLocation" data-i18n="filter.location_placeholder"
+                            placeholder="Например: Алматы">
+                    </div>
+
+                    <div class="filter-group">
+                        <label data-i18n="filter.type">💼 Тип работы</label>
+                        <select id="filterType">
+                            <option value="ALL" data-i18n="filter.type_all">Все типы</option>
+                            <option value="FULL_TIME" data-i18n="filter.type_full">Полная занятость</option>
+                            <option value="PART_TIME" data-i18n="filter.type_part">Частичная занятость</option>
+                            <option value="INTERNSHIP" data-i18n="filter.type_intern">Стажировка</option>
+                            <option value="REMOTE" data-i18n="filter.type_remote">Удаленно</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label data-i18n="filter.salary_from">💰 Зарплата от</label>
+                        <input type="number" id="filterMinSalary" placeholder="От">
+                    </div>
+
+                    <div class="filter-group">
+                        <label data-i18n="filter.salary_to">💰 Зарплата до</label>
+                        <input type="number" id="filterMaxSalary" placeholder="До">
+                    </div>
+
+                    <div class="filter-actions">
+                        <button class="btn-outline" onclick="clearFilters()" data-i18n="filter.reset">🧹
+                            Сбросить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="vacancies-container">
+        <div class="container">
+            <div id="loadingSpinner" class="loading">
+                <div class="spinner"></div>
+                <p data-i18n="vacancies.loading">Загрузка вакансий...</p>
+            </div>
+            <div id="vacanciesList"></div>
+            <div id="noVacancies" style="display: none; text-align: center; padding: 3rem;">
+                <h3 data-i18n="vacancies.no_results">Вакансий не найдено</h3>
+                <p data-i18n="vacancies.no_results_subtitle">Попробуйте изменить параметры поиска</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для подачи заявки -->
+    <div id="vacancyModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeVacancyModal()">&times;</span>
+            <div id="modalVacancyDetails"></div>
+            <div id="applicationForm" style="display: none;">
+                <h3 data-i18n="vacancies.apply_title">Подать заявку</h3>
+                <div class="form-group">
+                    <label data-i18n="vacancies.cover_letter_label">Сопроводительное письмо</label>
+                    <textarea id="coverLetterText" rows="6" data-i18n="vacancies.cover_letter_placeholder"
+                        placeholder="Расскажите, почему вы подходите на эту позицию..."
+                        style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 8px;"></textarea>
+                </div>
+                <div id="applyError" class="error-message"></div>
+                <div id="applySuccess" class="success-message"></div>
+                <button class="btn-primary" onclick="submitApplication()" style="width: 100%; margin-top: 1rem;"
+                    data-i18n="vacancies.submit_application">
+                    Отправить заявку</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для профиля компании -->
+    <div id="companyProfileModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeCompanyProfileModal()">&times;</span>
+            <div id="companyProfileContent"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="footer.rights">&copy; 2025 Mansap. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/js/translations.js"></script>
+    <script src="/js/app.js"></script>
+    <script>
+        // Проверяем авторизацию
+        checkAuth();
+
+        // Загружаем вакансии
+        loadVacancies();
+
+        // Поиск при нажатии Enter
+        document.getElementById('searchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                searchVacancies();
+            }
+        });
+    </script>
+</body>
+
+</html>

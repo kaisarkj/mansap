@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои заявки - Mansap</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/index.html" style="text-decoration: none; color: inherit;">
+                    <h2>Mansap</h2>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <div class="lang-switcher">
+                    <a href="#" onclick="changeLanguage('kk')" id="lang-kk" class="lang-link">KZ</a>
+                    <a href="#" onclick="changeLanguage('en')" id="lang-en" class="lang-link">EN</a>
+                    <a href="#" onclick="changeLanguage('ru')" id="lang-ru" class="lang-link">RU</a>
+                </div>
+                <a href="/index.html" data-i18n="nav.home">Главная</a>
+                <a href="/vacancies.html" data-i18n="nav.vacancies">Вакансии</a>
+                <a id="myApplicationsLink" href="/my-applications.html" style="display: none;"
+                    data-i18n="nav.my_applications">Мои заявки</a>
+                <a href="/profile.html" data-i18n="nav.profile">Профиль</a>
+                <a href="#" class="btn-outline" onclick="logout()" data-i18n="nav.logout">Выход</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="container">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark);"
+                        data-i18n="my_applications.title">
+                        📋 Мои заявки
+                    </h1>
+                </div>
+
+                <div id="loadingApplications" class="loading">
+                    <div class="spinner"></div>
+                    <p data-i18n="my_applications.loading">Загрузка заявок...</p>
+                </div>
+
+                <div id="applicationsContent" style="display: none;">
+                    <div id="myApplicationsList"></div>
+
+                    <div id="emptyState"
+                        style="display: none; text-align: center; padding: 4rem 2rem; background: white; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.08);">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">📝</div>
+                        <h3 style="color: var(--text-dark); margin-bottom: 1rem;"
+                            data-i18n="my_applications.empty_title">У вас пока нет заявок</h3>
+                        <p style="color: var(--text-light); margin-bottom: 2rem;"
+                            data-i18n="my_applications.empty_desc">Найдите интересные вакансии и подайте
+                            заявку</p>
+                        <button class="btn-primary" onclick="window.location.href='/vacancies.html'"
+                            data-i18n="my_applications.view_vacancies">
+                            🔍 Смотреть вакансии
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для профиля компании -->
+    <div id="companyProfileModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeCompanyProfileModal()">&times;</span>
+            <div id="companyProfileContent"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="footer.rights">&copy; 2025 Mansap. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/js/translations.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/student-applications.js"></script>
+    <script>
+        // Проверяем авторизацию
+        if (!isAuthenticated()) {
+            window.location.href = '/login.html';
+        }
+
+        // Проверяем роль пользователя
+        const user = getUser();
+        if (user.role !== 'STUDENT' && user.role !== 'GRADUATE') {
+            alert(t('app.access_denied') || 'Доступ запрещен. Эта страница только для студентов.');
+            window.location.href = '/index.html';
+        }
+
+        // Показываем ссылку "Мои заявки" в навбаре
+        if (user.role === 'STUDENT' || user.role === 'GRADUATE') {
+            document.getElementById('myApplicationsLink').style.display = 'block';
+        }
+
+        // Загружаем заявки при загрузке страницы
+        loadMyApplications();
+    </script>
+</body>
+
+</html>
